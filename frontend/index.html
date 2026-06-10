@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Documentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-badge">⚡ Automated Documentation Generator</div>
+        <h1>Transform Code Into<br><span class="hero-accent">Beautiful Docs</span></h1>
+    </header>
+
+    <main>
+        <!-- Input Card -->
+        <div class="input-section">
+
+            <div class="input-tabs">
+                <button class="tab-btn active" data-tab="upload">📁 Upload Files</button>
+                <button class="tab-btn" data-tab="url">🔗 Repository URL</button>
+            </div>
+
+            <!-- Upload Tab -->
+            <div class="tab-content active" id="upload-tab">
+                <div class="upload-mode-toggle">
+                    <button class="mode-btn" id="mode-single" onclick="setUploadMode('single')">📄 Single File</button>
+                    <button class="mode-btn" id="mode-folder" onclick="setUploadMode('folder')">📂 Folder</button>
+                    <button class="mode-btn active" id="mode-mixed"  onclick="setUploadMode('mixed')">📁 Mixed</button>
+                </div>
+
+                <div class="upload-area" id="dropZone">
+                    <input type="file" id="fileInputSingle" multiple style="display:none;">
+                    <input type="file" id="fileInputFolder" webkitdirectory directory multiple style="display:none;">
+                    <div class="upload-icon" id="uploadIcon">📁</div>
+                    <h3 id="uploadTitle">Drop files or a folder here</h3>
+                    <p id="uploadSubtitle">or click to select — supports mixed folders with subfolders</p>
+                    <p class="file-info">Supports: .py .js .java .cpp .c .ts .go .rs .php .rb .kt .cs</p>
+                </div>
+
+                <div id="selectedFiles" class="selected-files" style="display:none;"></div>
+            </div>
+
+            <!-- URL Tab -->
+            <div class="tab-content" id="url-tab">
+                <div class="url-input-group">
+                    <input type="url" id="repoUrl"
+                           placeholder="https://github.com/username/repository.git"
+                           class="url-input">
+                    <p class="help-text">Enter a public Git repository URL</p>
+                </div>
+            </div>
+
+            <button class="generate-btn" id="generateBtn">
+                <span class="btn-text">Generate Documentation</span>
+            </button>
+        </div>
+
+        <!-- Output -->
+        <div class="output-section" id="outputSection" style="display:none;">
+            <div class="output-header">
+                <h2>Generated Documentation</h2>
+                <div class="output-actions">
+                    <button class="action-btn" id="downloadBtn">⬇️ Download ZIP</button>
+                    <button class="action-btn" id="copyBtn">📋 Copy</button>
+                </div>
+            </div>
+            <div class="markdown-preview" id="markdownPreview"></div>
+        </div>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+/* ── Palette — Light Mode Vivid ──────────────────────────────────────────────
+   Background:  #f0f4ff  (bright cool lavender-white)
+   Card/surface:#ffffff  (pure white)
+   Card2:       #e8eeff  (bright lavender tint)
+   Border:      #bfcfff  (vivid periwinkle)
+   Accent:      #5b21b6  (vivid violet)
+   Accent dim:  #4c1d95
+   Accent2:     #0ea5e9  (sky blue — used for badges, tags)
+   Text:        #1e1b4b  (deep indigo)
+   Text muted:  #4338ca  (vivid indigo-blue)
+   Error:       #e11d48  (bright rose-red)
+   Success:     #059669  (vivid emerald)
+──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+    --bg:          #f0f4ff;
+    --bg-card:     #ffffff;
+    --bg-card2:    #e8eeff;
+    --border:      #bfcfff;
+    --border-glow: #5b21b640;
+    --accent:      #5b21b6;
+    --accent2:     #0ea5e9;
+    --accent-dim:  #4c1d95;
+    --accent-glow: #5b21b615;
+    --text:        #1e1b4b;
+    --text-muted:  #4338ca;
+    --error:       #e11d48;
+    --success:     #059669;
+    --shadow:      0 4px 24px rgba(91, 33, 182, 0.10), 0 1px 4px rgba(91, 33, 182, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ── Grid background ───────────────────────────────────────────────────────── */
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(91,33,182,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91,33,182,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────────────────── */
+.navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    background: rgba(240, 244, 255, 0.92);
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.logo-icon { color: var(--accent); font-size: 1.2rem; }
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.nav-cta:hover { background: var(--accent-dim); transform: translateY(-1px); }
+
+/* ── Container ─────────────────────────────────────────────────────────────── */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+.hero {
+    text-align: center;
+    padding: 4rem 0 3rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(91,33,182,0.08);
+    border: 1px solid rgba(91,33,182,0.28);
+    color: var(--accent);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.02em;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-accent {
+    color: var(--accent);
+}
+
+.hero-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ── Input Section ─────────────────────────────────────────────────────────── */
+.input-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+.input-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 500;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.tab-btn:hover { color: var(--text); background: var(--bg-card2); }
+
+.tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── Upload mode toggle ────────────────────────────────────────────────────── */
+.upload-mode-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 0.4rem 0.9rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    font-weight: 500;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.mode-btn:hover { border-color: var(--accent); color: var(--text); }
+
+.mode-btn.active {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ── Upload area ───────────────────────────────────────────────────────────── */
+.upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--bg-card2);
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+    border-color: var(--accent);
+    background: rgba(91,33,182,0.06);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.upload-area h3 {
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.upload-area p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.file-info {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+}
+
+/* ── Selected files ────────────────────────────────────────────────────────── */
+.selected-files {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.selected-files h4 {
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.file-item {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.file-item:last-child { border-bottom: none; }
+
+.file-name {
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: var(--text);
+}
+
+.file-badge {
+    background: var(--accent-glow);
+    border: 1px solid rgba(91,33,182,0.3);
+    color: var(--accent);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── URL input ─────────────────────────────────────────────────────────────── */
+.url-input-group { padding: 0.5rem 0; }
+
+.url-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.url-input::placeholder { color: var(--text-muted); }
+
+.url-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,33,182,0.12); }
+
+.help-text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Generate button ───────────────────────────────────────────────────────── */
+.generate-btn {
+    width: 100%;
+    padding: 0.9rem;
+    margin-top: 1.75rem;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    letter-spacing: 0.01em;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.generate-btn:hover:not(:disabled) {
+    background: var(--accent-dim);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(91,33,182,0.30);
+}
+
+.generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Output section ────────────────────────────────────────────────────────── */
+.output-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.output-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.output-actions { display: flex; gap: 0.5rem; }
+
+.action-btn {
+    padding: 0.45rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.action-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+}
+
+/* ── Markdown preview ──────────────────────────────────────────────────────── */
+.markdown-preview {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    min-height: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    font-size: 0.93rem;
+}
+
+.markdown-preview h1 {
+    font-size: 1.7rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.markdown-preview h2 {
+    font-size: 1.25rem;
+    color: var(--text);
+    margin: 1.5rem 0 0.75rem;
+}
+
+.markdown-preview h3 {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin: 1.25rem 0 0.5rem;
+}
+
+.markdown-preview h4 {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin: 1rem 0 0.4rem;
+}
+
+.markdown-preview code {
+    background: rgba(91,33,182,0.07);
+    border: 1px solid rgba(91,33,182,0.18);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-dim);
+}
+
+.markdown-preview pre {
+    background: #ede9fe;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.markdown-preview pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text);
+}
+
+.markdown-preview ul {
+    margin: 0.75rem 0;
+    padding-left: 1.5rem;
+}
+
+.markdown-preview li { margin: 0.4rem 0; color: var(--text-muted); }
+
+.markdown-preview strong { color: var(--text); }
+
+.markdown-preview hr {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+.markdown-preview p { color: var(--text-muted); margin: 0.5rem 0; }
+
+/* ── Document tab bar ──────────────────────────────────────────────────────── */
+#docTabBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+#docTabBar button {
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-card2);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+#docTabBar button:hover { border-color: var(--accent); color: var(--accent); }
+#docTabBar button.active-tab { background: var(--accent); color: #ffffff; border-color: var(--accent); font-weight: 600; }
+
+/* ── Progress message ──────────────────────────────────────────────────────── */
+#progressMsg {
+    text-align: center;
+    color: var(--accent);
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Notifications ─────────────────────────────────────────────────────────── */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+    border: 1px solid;
+    backdrop-filter: blur(12px);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.notification.success {
+    background: rgba(5,150,105,0.09);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.notification.error {
+    background: rgba(225,29,72,0.09);
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.notification.info {
+    background: rgba(91,33,182,0.07);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(110%); opacity: 0; }
+    to   { transform: translateX(0);   opacity: 1; }
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-card2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .navbar { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1rem 3rem; }
+    .hero { padding: 2.5rem 0 2rem; }
+    .hero h1 { font-size: 2rem; }
+    .input-section, .output-section { padding: 1.25rem; }
+    .upload-area { padding: 2rem 1rem; }
+    .output-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+}
